@@ -5,43 +5,33 @@ import (
 	"time"
 )
 
-// ICache interface defines the basic operations for a cache.
-type ICache interface {
-	// Get retrieves a value by its key.
-	// key: The key of the cache item.
-	// Returns: The value of the cache item, or nil if it doesn't exist.
+// IBaseCache 定义 L1/L2 缓存共用的基础操作。
+type IBaseCache interface {
+	// Get 根据键获取缓存值，未命中时返回 nil。
 	Get(key string) any
 
-	// TTL gets the remaining time-to-live of a key.
-	// key: The key of the cache item.
-	// Returns: The remaining time-to-live of the key in seconds, or 0 if the key doesn't exist.
-	TTL(key string) time.Duration
-
-	// Set sets a cache item with an expiration timeout.
-	// key: The key of the cache item.
-	// val: The value of the cache item.
-	// timeout: The expiration duration of the cache item.
-	// Returns: An error if the set operation fails.
+	// Set 写入缓存并设置相对过期时间。
 	Set(key string, val any, timeout time.Duration) error
 
-	// SetNX sets a cache item only if the key does not already exist.
-	// key: The key of the cache item.
-	// val: The value of the cache item.
-	// timeout: The expiration duration of the cache item.
-	// Returns: True if the set operation succeeds, and false if the key already exists.
-	SetNX(key string, val any, timeout time.Duration) (bool, error)
-
-	// IsExist checks if a key exists in the cache.
-	// key: The key of the cache item.
-	// Returns: True if the key exists, otherwise false.
-	IsExist(key string) bool
-
-	// Delete removes a cache item by its key.
-	// key: The key of the cache item.
-	// Returns: An error if the deletion operation fails.
+	// Delete 删除指定键的缓存。
 	Delete(key string) error
 }
 
+// ICache 定义 L2 分布式缓存需要具备的完整操作。
+type ICache interface {
+	IBaseCache
+
+	// TTL 返回键的剩余有效期，键不存在时返回 0。
+	TTL(key string) time.Duration
+
+	// SetNX 仅在键不存在时写入，返回是否写入成功。
+	SetNX(key string, val any, timeout time.Duration) (bool, error)
+
+	// IsExist 判断键是否存在。
+	IsExist(key string) bool
+}
+
+// ILuaCache 定义支持 Lua 脚本的缓存操作。
 type ILuaCache interface {
 	Eval(script string, keys []string, args ...any) (any, error)
 	EvalContext(ctx context.Context, script string, keys []string, args ...any) (any, error)
