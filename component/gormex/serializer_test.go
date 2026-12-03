@@ -97,3 +97,44 @@ func TestEncryptedSerializerScanErrors(t *testing.T) {
 		t.Errorf("Scan() error = %v, want %v", err, wantErr)
 	}
 }
+
+func TestRegisterEncryptedSerializer(t *testing.T) {
+	const name = "encrypted_test"
+	RegisterEncryptedSerializer(
+		name,
+		func(_ context.Context, value string) (string, error) { return "enc:" + value, nil },
+		func(_ context.Context, value string) (string, error) { return "plain:" + value, nil },
+	)
+
+	serializer, ok := schema.GetSerializer(name)
+	if !ok {
+		t.Fatalf("serializer %q is not registered", name)
+	}
+	value, err := serializer.Value(context.Background(), nil, reflect.Value{}, "secret")
+	if err != nil {
+		t.Fatalf("registered serializer Value() error = %v", err)
+	}
+	if value != "enc:secret" {
+		t.Fatalf("registered serializer Value() = %#v, want enc:secret", value)
+	}
+}
+
+func TestEncryptedSerializerScanPropagatesFieldError(t *testing.T) {
+	wantErr := errors.New("set failed")
+	field := &schema.Field{Set: func(context.Context, reflect.Value, interface{}) error {
+		return wantErr
+	}}
+	serializer := EncryptedSerializer{DecryptFunc: func(context.Context, string) (string, error) {
+		return "plain", nil
+	}}
+	if err := serializer.Scan(context.Background(), field, reflect.Value{}, "cipher"); !errors.Is(err, wantErr) {
+		t.Fatalf("Scan() error = %v, want %v", err, wantErr)
+	}
+}
+
+func TestEncryptedSerializerScanRejectsNilField(t *testing.T) {
+	serializer := EncryptedSerializer{}
+	if err := serializer.Scan(context.Background(), nil, reflect.Value{}, "cipher"); err == nil {
+		t.Fatal("Scan() error = nil, want uninitialized field error")
+	}
+}
