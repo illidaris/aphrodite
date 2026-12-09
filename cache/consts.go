@@ -5,12 +5,13 @@ import "time"
 // Define shell operation options and utility functions related to caching.
 
 const (
-	KEY_LOCK_SUFFIX       = "_locked" // Suffix appended to cache keys for locking purposes
-	KEY_LIMITER           = "_limiter"
-	KEY_DEFAULT           = "default"
-	DEFAULT_DUR           = time.Minute
-	DEFAULT_MAX     int64 = 60
-	DEFAULT_STEP    int64 = 1
+	KEY_LOCK_SUFFIX        = "_locked" // Suffix appended to cache keys for locking purposes
+	KEY_LIMITER            = "_limiter"
+	KEY_DEFAULT            = "default"
+	DEFAULT_DUR            = time.Minute
+	MAX_L1_CACHE_TTL       = 3 * time.Minute // L1 缓存最大有效期。
+	DEFAULT_MAX      int64 = 60
+	DEFAULT_STEP     int64 = 1
 )
 
 // LUA_ST_INC 带判断的自增脚本，-1则为超限，否则返回当前值。
