@@ -2,9 +2,9 @@ package structure
 
 // KV 表示一个键值对，Index 用于排序；序列化为 JSON 时 Index 为零值会被省略。
 type KV[K comparable, V any] struct {
-	Key   K   `json:"key"`
-	Value V   `json:"value"`
-	Index int `json:"index,omitempty"`
+	Key   K   `json:"k"`
+	Value V   `json:"v"`
+	Index int `json:"i,omitempty"`
 }
 
 // KVList 是键值对列表，实现了 sort.Interface，可按 Index 升序排序。
