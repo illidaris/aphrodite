@@ -5,9 +5,9 @@ go 1.24.8
 require (
 	dubbo.apache.org/dubbo-go/v3 v3.3.0
 	github.com/DATA-DOG/go-sqlmock v1.5.0
-	github.com/dgraph-io/ristretto/v2 v2.4.2
 	github.com/IBM/sarama v1.43.1
 	github.com/agiledragon/gomonkey/v2 v2.10.1
+	github.com/dgraph-io/ristretto/v2 v2.4.2
 	github.com/elastic/go-elasticsearch/v7 v7.17.10
 	github.com/gin-contrib/cors v1.7.6
 	github.com/gin-contrib/sessions v1.0.4

@@ -16,6 +16,10 @@ func SieveMiddleware(busi string, newConfig NewConfigHandle) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx := c.Request.Context()
 		cfg := newConfig(ctx, busi)
+		if !slices.Contains(cfg.Busis, busi) {
+			c.AbortWithStatusJSON(403, dto.NewResponse(nil, exception.ERR_BUSI_STATUS.New("当前业务已被禁用")))
+			return
+		}
 		ip := c.ClientIP()
 		headVal := c.Request.Header.Get(HEAD_WHITE)
 		if ex := cfg.Check(ctx, ip, headVal); ex != nil {
@@ -56,6 +60,7 @@ type NewConfigHandle func(context.Context, string) SieveConfig
 
 // SieveConfig 描述筛选开关、有效时间范围及各类白名单。
 type SieveConfig struct {
+	Busis        []string      // 启用活动业务列表
 	Enable       bool          // 是否启用筛选
 	NotBefore    int           // 开始生效时间（Unix 秒，0 表示不限制）
 	Expire       int           // 失效时间（Unix 秒，0 表示不限制）
