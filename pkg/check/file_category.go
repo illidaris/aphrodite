@@ -21,6 +21,8 @@ const (
 	FileCategoryWasm
 	FileCategoryExcel
 	FileCategoryCSV
+	FileCategoryZip
+	FileCategory7z
 )
 
 // The Ok function determines whether the given file path belongs to the specified file category.

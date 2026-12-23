@@ -26,8 +26,10 @@ var DetCgyMap = map[string]FileCategory{
 	"audio/wave":       FileCategoryAudio,
 	"application/wasm": FileCategoryWasm,
 	"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": FileCategoryExcel,
-	"application/vnd.ms-excel": FileCategoryExcel,
-	"text/csv":                 FileCategoryCSV,
+	"application/vnd.ms-excel":    FileCategoryExcel,
+	"text/csv":                    FileCategoryCSV,
+	"application/zip":             FileCategoryZip,
+	"application/x-7z-compressed": FileCategory7z,
 }
 
 // GetFileCategoryByExt returns the FileCategory for a given file extension.
@@ -58,4 +60,6 @@ var ExtCgyMap = map[string]FileCategory{
 	"xlsx": FileCategoryExcel,
 	"xls":  FileCategoryExcel,
 	"csv":  FileCategoryCSV,
+	"zip":  FileCategoryZip,
+	"7z":   FileCategory7z,
 }
