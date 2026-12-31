@@ -153,7 +153,7 @@ func TestEncryptStreamAESGCM(t *testing.T) {
 	secret := []byte("0123456789abcdef")
 	opts := []Option{
 		WithAESGCM(),
-		WithChunkSize(16),
+		WithChunkSize(64 * 1024),
 		WithAdditionalData([]byte("stream-context")),
 	}
 
